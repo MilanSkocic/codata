@@ -1,8 +1,11 @@
+VERSION 2.7.1
+  - Fix python version in project.toml.
+  - Fix script entry point for the python wrapper.
+
 VERSION 2.7.0
   - Remove support for Python 3.10.
   - Add support for Python 3.15.
   - Code refactoring and cleaning.
-
 
 VERSION 2.6.1
   - Maintenance release. 

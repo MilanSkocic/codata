@@ -30,10 +30,10 @@ from .codata_constants_2014 import *
 from .codata_constants_2010 import *
 
 
-# def main():
-#     binary = Path(__file__).parent / platform.system().lower() / "bin" / "codata"
-#     if platform.system() == "Windows":
-#         binary = binary.with_suffix(".exe")
-# 
-#     res = subprocess.run([binary] + sys.argv[1:])
-#     sys.exit(res.returncode)
+def main():
+    binary = Path(__file__).parent / platform.system().lower() / "bin" / "codata"
+    if platform.system() == "Windows":
+        binary = binary.with_suffix(".exe")
+
+    res = subprocess.run([binary] + sys.argv[1:])
+    sys.exit(res.returncode)
