@@ -80,6 +80,8 @@ shared_windows:
 # {{{
 .PHONY: python
 python:
+	mkdir -p py/$(FPM_PY_SRC)/$(FPM_PLATFORM)
+	cp -rfv $(FPM_BUILD_DIR)/install/* py/$(FPM_PY_SRC)/$(FPM_PLATFORM)
 	make -C py
 #}}}
 # ---------------------------------------------------------------------
