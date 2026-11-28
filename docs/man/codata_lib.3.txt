@@ -3200,4 +3200,4 @@ CODATA 2010
 
      •      WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT_2010
 
-2.7.0                       28 November 2026              codata_lib(3)
+2.7.1                       29 November 2026              codata_lib(3)
