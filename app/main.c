@@ -38,14 +38,17 @@ static void version_text(){
 // FUNCTION USAGE_TEXT()
 //----------------------------------------------------------------------
 //{{{
-static void usage_text(){
-    printf("%s\n", "codata [-y|--year] [-p|--pattern] [-a|--value] [-e|--error] [-u|--usage] [-v|--version] [-h|--help]");
+static void usage_text(int help){
+    printf("%s\n", "Usage: codata [OPTION]... [ARG]...");
+    if(help){
+        printf("%s\n", "Try \'codata -h|--help\' for more information.");
+    }
 }
 
 static void help_text(struct option_t *options){
     int i=0;
     char buf[64];
-    printf("%s\n", "Usage: codata [OPTION]...");
+    usage_text(0);
     printf("%s\n", "codata - fundamental physical constants.");
     printf("%s\n", "");
     while(options[i].s != NULL){
@@ -196,7 +199,7 @@ int main(int argc, char **argv){
                 return EXIT_SUCCESS;
                 break;
             case 'u':
-                usage_text();
+                usage_text(1);
                 return EXIT_SUCCESS;
                 break;
             case 'h':
