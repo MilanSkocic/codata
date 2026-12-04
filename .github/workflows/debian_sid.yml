@@ -1,0 +1,26 @@
+name: debian_sid
+
+on:
+  push:
+    branches: [ "main", "dev" ]
+  release:
+    types: [published]
+
+jobs:
+  debian_sid:
+    runs-on: debian_sid
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Versions
+      run : |
+        gfortran --version
+        fpm --version
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Compile
+      run: |
+        . ./configure
+        make
+        make python
+        make archives
