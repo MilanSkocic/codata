@@ -38,23 +38,9 @@ function emit_c(sym, nist, val, unc, un, doc){
 }
 BEGIN{
     print "/* SPDX-License-Identifier: MIT */"
-    print ""
-    print "//======================================================================"
-    if(suffix==""){
-        print "// MODULE: CODATA_CONSTANTS_"year
-    }
-    else{
-        print "// MODULE: CODATA_CONSTANTS"suffix
-    }
-    print "//======================================================================"
-    print "//{{{1"
     print "#include <stdlib.h>"
     print "#include \"codata.h\""
     print ""
-    print "//----------------------------------------------------------------------"
-    print "// CONSTANTS"
-    print "//----------------------------------------------------------------------"
-    print "//{{{2"
     i=0
 }
 /^\[.*\]/{
@@ -78,32 +64,26 @@ BEGIN{
 /^value/{
     gsub(/"/, "")
     split($0, x, " = ")
-    print x[2]","
+    printf "%s ", x[2]","
     values[i]=x[2]
 }
 /^uncertainty/{
     gsub(/"/, "")
     split($0, x, " = ")
-    print x[2]","
+    printf "%s ", x[2]","
     uncertainties[i]=x[2]
 }
 /^unit/{
     split($0, x, " = ")
-    print x[2]
-    print "};/** "name" */"
+    print x[2]"};/** "name" */"
     units[i]=x[2]
 }
 NF==0{
     print ""
 }
 END{
-    print "//}}}"
     print ""
-    print ""
-    print "//----------------------------------------------------------------------"
     print "// ARRAY OF CONSTANTS"
-    print "//----------------------------------------------------------------------"
-    print "//{{{2"
     print "const struct codata_constant_type *cc"suffix"[] = {" 
     for (j in vars){
         print "&"vars[j]","
@@ -115,29 +95,13 @@ END{
     # that a caller can pin to it before the next adjustment is released.
     # The unsuffixed names above are kept as aliases meaning "current".
     if(suffix==""){
-        print "//}}}"
         print ""
-        print ""
-        print "//----------------------------------------------------------------------"
         print "// CONSTANTS - YEAR-SUFFIXED NAMES FOR THE LATEST ADJUSTMENT"
-        print "//----------------------------------------------------------------------"
-        print "//{{{2"
         for (j=1; j<=i; j++){
-            print "const struct codata_constant_type "bares[j]"_"year" = {"
-            print names[j]","
-            print values[j]","
-            print uncertainties[j]","
-            print units[j]
-            print "};/** "docs[j]" */"
-            print ""
+            print "const struct codata_constant_type "bares[j]"_"year" = "bares[j]";"
         }
-        print "//}}}"
         print ""
-        print ""
-        print "//----------------------------------------------------------------------"
         print "// ARRAY OF CONSTANTS - YEAR-SUFFIXED"
-        print "//----------------------------------------------------------------------"
-        print "//{{{2"
         print "const struct codata_constant_type *cc_"year"[] = {"
         for (j=1; j<=i; j++){
             print "&"bares[j]"_"year","
@@ -153,19 +117,15 @@ END{
         if(alias_of(bares[j]) != ""){nalias++}
     }
     if(nalias > 0){
-        print "//}}}"
         print ""
-        print ""
-        print "//----------------------------------------------------------------------"
         print "// CONSTANTS - ALIASES FOR QUANTITIES RENAMED BY NIST"
-        print "//----------------------------------------------------------------------"
-        print "//{{{2"
         for (j=1; j<=i; j++){
             a = alias_of(bares[j])
             if(a == ""){continue}
-            emit_c(a"_"year, names[j], values[j], uncertainties[j], units[j], docs[j])
+            canon = bares[j] suffix
+            print "const struct codata_constant_type " a "_" year " = " canon ";"
             if(suffix == ""){
-                emit_c(a, names[j], values[j], uncertainties[j], units[j], docs[j])
+                print "const struct codata_constant_type " a " = " canon ";"
             }
         }
     }
