@@ -15,10 +15,6 @@ static const char fmt_e[] = "%-+24.16e\n";
 
 
 
-//----------------------------------------------------------------------
-// FUNCTION: VERSION_TEXT()
-//----------------------------------------------------------------------
-//{{{
 static void version_text(){
     char v[VERSION_SIZE];
     v[VERSION_SIZE] = '\0';
@@ -31,13 +27,7 @@ static void version_text(){
     strcat(v, "Written by Milan Skocic\n");
     printf("%s", v);
 }
-//}}}
-//----------------------------------------------------------------------
 
-//----------------------------------------------------------------------
-// FUNCTION USAGE_TEXT()
-//----------------------------------------------------------------------
-//{{{
 static void usage_text(int help){
     printf("%s\n", "Usage: codata [OPTION]... [ARG]...");
     if(help){
@@ -68,14 +58,7 @@ static void help_text(struct option_t *options){
     }
     printf("%s\n", "");
 }
-//}}}
-//----------------------------------------------------------------------
 
-
-//----------------------------------------------------------------------
-// FUNCTION LONG2SHORT()
-//----------------------------------------------------------------------
-//{{{
 static char *long2short(char *option, struct option_t *options){
     int i=0;
     if(option==NULL){return NULL;}
@@ -88,14 +71,8 @@ static char *long2short(char *option, struct option_t *options){
     }
     return option;
 }
-//}}}
-//----------------------------------------------------------------------
 
 
-//----------------------------------------------------------------------
-// FUNCTION PRINT_ALL()
-//----------------------------------------------------------------------
-//{{{
 static void print_all(const struct codata_constant_type **cc, const char *pattern, int *a, int *e){
     int i=0; 
     int len;
@@ -128,14 +105,8 @@ static void print_all(const struct codata_constant_type **cc, const char *patter
         i++;
     }
 }
-//}}}
-//----------------------------------------------------------------------
 
 
-//----------------------------------------------------------------------
-// FUNCTION: MAIN()
-//----------------------------------------------------------------------
-//{{{
 int main(int argc, char **argv){
     int i, opt;
     char *s=NULL;
@@ -232,4 +203,3 @@ int main(int argc, char **argv){
 
     return EXIT_SUCCESS;
 }
-//----------------------------------------------------------------------
