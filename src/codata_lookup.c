@@ -1,19 +1,11 @@
 /* SPDX-License-Identifier: MIT */
-
-//======================================================================
-// MODULE: CODATA_LOOKUP
-//======================================================================
-//{{{1
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
 #include "codata.h"
 
-//----------------------------------------------------------------------
 // TABLES
-//----------------------------------------------------------------------
-//{{{2
 static const struct codata_constant_type *const table_2010[CODATA_Q_COUNT] = {
 &ALPHA_PARTICLE_ELECTRON_MASS_RATIO_2010,
 &ALPHA_PARTICLE_MASS_2010,
@@ -2228,13 +2220,9 @@ static const struct codata_name_entry name_table[384] = {
 {"WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT", 356},
 {"W_TO_Z_MASS_RATIO", 357},
 };
-//}}}
 
 
-//----------------------------------------------------------------------
 // LOOKUP
-//----------------------------------------------------------------------
-//{{{2
 static double undefined_value(void){
 #ifdef NAN
     return NAN;
@@ -2305,4 +2293,3 @@ const struct codata_constant_type **codata_constants(enum codata_dataset ds){
     int i = dataset_index(ds);
     return (i < 0) ? NULL : cc_tables[i];
 }
-//}}}
