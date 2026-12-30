@@ -1,4 +1,4 @@
-codata_lib(3)                Library calls                codata_lib(3)
+codata(7)           Miscellaneous Information Manual          codata(7)
 
 NAME
      codata - libray for fundamental physical constants
@@ -3200,4 +3200,4 @@ CODATA 2010
 
      •      WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT_2010
 
-2.7.1                       29 November 2026              codata_lib(3)
+2.7.2                       30 December 2026                  codata(7)

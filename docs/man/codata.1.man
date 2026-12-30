@@ -1,4 +1,4 @@
-.TH codata 1 "@DATE@" "@VERSION@" "User Commands"
+.TH codata 1 "@DATE@" "@VERSION@"
 
 .SH NAME
 codata \- get the fundamental physical constants
