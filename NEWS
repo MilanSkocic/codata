@@ -1,3 +1,7 @@
+VERSION 2.7.2
+  - Simplify help text in CLI.
+  - Code refactoring and cleaning.
+
 VERSION 2.7.1
   - Fix python version in project.toml.
   - Fix script entry point for the python wrapper.
