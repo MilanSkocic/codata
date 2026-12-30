@@ -21,10 +21,7 @@ struct codata_constant_type{
     char unit[33];
 };
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2010
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type LATTICE_SPACING_OF_SILICON_2010;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_ELECTRON_MASS_RATIO_2010;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_2010;
@@ -361,12 +358,8 @@ ADD_IMPORT extern const struct codata_constant_type WEAK_MIXING_ANGLE_2010;
 ADD_IMPORT extern const struct codata_constant_type WIEN_FREQUENCY_DISPLACEMENT_LAW_CONSTANT_2010;
 ADD_IMPORT extern const struct codata_constant_type WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT_2010;
 ADD_IMPORT extern const struct codata_constant_type *cc_2010[336];
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2010 - ALIASES FOR QUANTITIES RENAMED BY NIST
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type LATTICE_SPACING_OF_IDEAL_SI_220_2010;
 ADD_IMPORT extern const struct codata_constant_type ATOMIC_UNIT_OF_MOMENTUM_2010;
 ADD_IMPORT extern const struct codata_constant_type BOHR_MAGNETON_IN_INVERSE_METER_PER_TESLA_2010;
@@ -393,12 +386,8 @@ ADD_IMPORT extern const struct codata_constant_type SHIELDED_HELION_GYROMAG_RATI
 ADD_IMPORT extern const struct codata_constant_type SHIELDED_PROTON_GYROMAG_RATIO_IN_MHZ_T_2010;
 ADD_IMPORT extern const struct codata_constant_type REDUCED_TAU_COMPTON_WAVELENGTH_2010;
 ADD_IMPORT extern const struct codata_constant_type TAU_ENERGY_EQUIVALENT_2010;
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2014
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type LATTICE_SPACING_OF_SILICON_2014;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_ELECTRON_MASS_RATIO_2014;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_2014;
@@ -735,12 +724,8 @@ ADD_IMPORT extern const struct codata_constant_type WEAK_MIXING_ANGLE_2014;
 ADD_IMPORT extern const struct codata_constant_type WIEN_FREQUENCY_DISPLACEMENT_LAW_CONSTANT_2014;
 ADD_IMPORT extern const struct codata_constant_type WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT_2014;
 ADD_IMPORT extern const struct codata_constant_type *cc_2014[336];
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2014 - ALIASES FOR QUANTITIES RENAMED BY NIST
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type LATTICE_SPACING_OF_IDEAL_SI_220_2014;
 ADD_IMPORT extern const struct codata_constant_type ATOMIC_UNIT_OF_MOMENTUM_2014;
 ADD_IMPORT extern const struct codata_constant_type BOHR_MAGNETON_IN_INVERSE_METER_PER_TESLA_2014;
@@ -767,12 +752,8 @@ ADD_IMPORT extern const struct codata_constant_type SHIELDED_HELION_GYROMAG_RATI
 ADD_IMPORT extern const struct codata_constant_type SHIELDED_PROTON_GYROMAG_RATIO_IN_MHZ_T_2014;
 ADD_IMPORT extern const struct codata_constant_type REDUCED_TAU_COMPTON_WAVELENGTH_2014;
 ADD_IMPORT extern const struct codata_constant_type TAU_ENERGY_EQUIVALENT_2014;
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2018
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_ELECTRON_MASS_RATIO_2018;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_2018;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_ENERGY_EQUIVALENT_2018;
@@ -1128,12 +1109,8 @@ ADD_IMPORT extern const struct codata_constant_type WIEN_FREQUENCY_DISPLACEMENT_
 ADD_IMPORT extern const struct codata_constant_type WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT_2018;
 ADD_IMPORT extern const struct codata_constant_type W_TO_Z_MASS_RATIO_2018;
 ADD_IMPORT extern const struct codata_constant_type *cc_2018[355];
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2018 - ALIASES FOR QUANTITIES RENAMED BY NIST
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type ATOMIC_UNIT_OF_MOMUM_2018;
 ADD_IMPORT extern const struct codata_constant_type BOHR_MAGNETON_IN_INVERSE_METERS_PER_TESLA_2018;
 ADD_IMPORT extern const struct codata_constant_type BOLTZMANN_CONSTANT_IN_INVERSE_METERS_PER_KELVIN_2018;
@@ -1160,12 +1137,8 @@ ADD_IMPORT extern const struct codata_constant_type SHIELDED_PROTON_GYROMAG_RATI
 ADD_IMPORT extern const struct codata_constant_type TAU_MASS_ENERGY_EQUIVALENT_IN_MEV_2018;
 ADD_IMPORT extern const struct codata_constant_type ELECTRIC_CONSTANT_2018;
 ADD_IMPORT extern const struct codata_constant_type MAG_CONSTANT_2018;
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2022
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_ELECTRON_MASS_RATIO;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_ENERGY_EQUIVALENT;
@@ -1522,12 +1495,8 @@ ADD_IMPORT extern const struct codata_constant_type WIEN_FREQUENCY_DISPLACEMENT_
 ADD_IMPORT extern const struct codata_constant_type WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT;
 ADD_IMPORT extern const struct codata_constant_type W_TO_Z_MASS_RATIO;
 ADD_IMPORT extern const struct codata_constant_type *cc[356];
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2022 - YEAR-SUFFIXED NAMES
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_ELECTRON_MASS_RATIO_2022;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_2022;
 ADD_IMPORT extern const struct codata_constant_type ALPHA_PARTICLE_MASS_ENERGY_EQUIVALENT_2022;
@@ -1884,12 +1853,8 @@ ADD_IMPORT extern const struct codata_constant_type WIEN_FREQUENCY_DISPLACEMENT_
 ADD_IMPORT extern const struct codata_constant_type WIEN_WAVELENGTH_DISPLACEMENT_LAW_CONSTANT_2022;
 ADD_IMPORT extern const struct codata_constant_type W_TO_Z_MASS_RATIO_2022;
 ADD_IMPORT extern const struct codata_constant_type *cc_2022[356];
-//}}}
 
-//------------------------------------------------------------------------
 // CODATA_CONSTANTS_2022 - ALIASES FOR QUANTITIES RENAMED BY NIST
-//------------------------------------------------------------------------
-//{{{
 ADD_IMPORT extern const struct codata_constant_type ATOMIC_UNIT_OF_MOMUM_2022;
 ADD_IMPORT extern const struct codata_constant_type ATOMIC_UNIT_OF_MOMUM;
 ADD_IMPORT extern const struct codata_constant_type BOHR_MAGNETON_IN_INVERSE_METERS_PER_TESLA_2022;
@@ -1942,12 +1907,8 @@ ADD_IMPORT extern const struct codata_constant_type ELECTRIC_CONSTANT_2022;
 ADD_IMPORT extern const struct codata_constant_type ELECTRIC_CONSTANT;
 ADD_IMPORT extern const struct codata_constant_type MAG_CONSTANT_2022;
 ADD_IMPORT extern const struct codata_constant_type MAG_CONSTANT;
-//}}}
 
-//------------------------------------------------------------------------
 // QUANTITY KEY
-//------------------------------------------------------------------------
-//{{{
 /** Stable key for a physical quantity, valid across adjustments. */
 enum codata_quantity{
 CODATA_Q_UNKNOWN = -1,
@@ -2338,12 +2299,8 @@ CODATA_Q_ELECTRIC_CONSTANT = CODATA_Q_VACUUM_ELECTRIC_PERMITTIVITY,
 CODATA_Q_MAG_CONSTANT = CODATA_Q_VACUUM_MAG_PERMEABILITY,
 CODATA_Q_COUNT = 358
 };
-//}}}
 
-//------------------------------------------------------------------------
 // RUNTIME LOOKUP
-//------------------------------------------------------------------------
-//{{{
 /** A CODATA adjustment. The value is the year of the adjustment. */
 enum codata_dataset{
 CODATA_2010 = 2010,
@@ -2390,6 +2347,5 @@ ADD_IMPORT const enum codata_dataset *codata_datasets(int *n);
 /** The NULL-terminated array of constants of an adjustment, or NULL.
  *  Ordered as NIST lists them for that adjustment. */
 ADD_IMPORT const struct codata_constant_type **codata_constants(enum codata_dataset ds);
-//}}}
 
 #endif

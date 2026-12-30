@@ -1,8 +1,4 @@
 # SPDX-License-Identifier: MIT
-
-#=======================================================================
-# MODULE: __INIT__
-#=======================================================================
 """Codata constants.
 
 Every adjustment is available under year-suffixed names. The latest values are

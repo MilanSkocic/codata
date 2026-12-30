@@ -25,15 +25,12 @@ function alias_of(k){
 }
 BEGIN{
     print ""
-    print "//------------------------------------------------------------------------"
     if(suffix==""){
         print "// CODATA_CONSTANTS_"latest_year
     }
     else{
         print "// CODATA_CONSTANTS"suffix
     }
-    print "//------------------------------------------------------------------------"
-    print "//{{{"
 
     i=0
 }
@@ -53,12 +50,8 @@ END{
     # The latest adjustment is additionally declared under its year-suffixed
     # name, so downstream code can pin to it before the next one is released.
     if(suffix==""){
-        print "//}}}"
         print ""
-        print "//------------------------------------------------------------------------"
         print "// CODATA_CONSTANTS_"latest_year" - YEAR-SUFFIXED NAMES"
-        print "//------------------------------------------------------------------------"
-        print "//{{{"
         for (j=1; j<=i; j++){
             print "ADD_IMPORT extern const struct codata_constant_type "bares[j]"_"year";"
         }
@@ -70,12 +63,8 @@ END{
         if(alias_of(bares[j]) != ""){nalias++}
     }
     if(nalias > 0){
-        print "//}}}"
         print ""
-        print "//------------------------------------------------------------------------"
         print "// CODATA_CONSTANTS_"year" - ALIASES FOR QUANTITIES RENAMED BY NIST"
-        print "//------------------------------------------------------------------------"
-        print "//{{{"
         for (j=1; j<=i; j++){
             a = alias_of(bares[j])
             if(a == ""){continue}
@@ -85,6 +74,5 @@ END{
             }
         }
     }
-    print "//}}}"
 }
 ' renames.tsv "$1"
