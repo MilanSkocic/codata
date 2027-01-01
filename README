@@ -12,8 +12,8 @@ FEATURES
   - CODATA 2014 constants
   - CODATA 2010 constants
   - Native Fortran API
-  - C interoperability API
-  - Python bindings
+  - Native C API
+  - Native Python API
   - Selection of an adjustment at compile time or at run time
 
 SELECTING AN ADJUSTMENT
