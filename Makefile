@@ -37,8 +37,8 @@ build:
 	install -d $(FPM_BUILD_DIR)/install/share/man/man1/ \
 		       $(FPM_BUILD_DIR)/install/share/man/man3/
 	install $(FPM_INCLUDE_DIR)/$(FPM_NAME)*.h $(FPM_BUILD_DIR)/install/include
-	install docs/man/$(FPM_NAME)*.3.gz $(FPM_BUILD_DIR)/install/share/man/man3
-	install docs/man/$(FPM_APPNAME)*.1.gz $(FPM_BUILD_DIR)/install/share/man/man1
+	install man/$(FPM_NAME)*.3.gz $(FPM_BUILD_DIR)/install/share/man/man3
+	install man/$(FPM_APPNAME)*.1.gz $(FPM_BUILD_DIR)/install/share/man/man1
 
 .PHONY: test
 test:
