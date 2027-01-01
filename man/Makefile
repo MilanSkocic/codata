@@ -1,42 +1,48 @@
-include ../../make.in
+include ../make.in
+
+BUILD=build/
 
 MANSRC=codata.1.man \
 	   codata.7.man \
 	   codata_version.3.man \
 	   codata_constant_type.3.man
-MAN=$(patsubst %.man, %, $(MANSRC))
+MAN=$(patsubst %.man, $(BUILD)%, $(MANSRC))
 MANPDF=$(patsubst %, %.pdf, $(MAN))
 MANTXT=$(patsubst %, %.txt, $(MAN))
 MANGZ=$(patsubst %, %.gz, $(MAN))
 MANHTML=$(patsubst %, %.html, $(MAN))
 
-all: $(MAN)  $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML)
+all: dirs $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML) 
 
 $(BOOKMAN): $(MANBUILD)
 	bookman -p -a "$(FPM_AUTHOR)" -t $(FPM_NAME) -v "User Commands & Libary Calls" -r $(FPM_VERSION) $(MAN) > $(BOOKMAN)
 
-codata.7: codata.7.man
+.PHONY: dirs
+dirs:
+	mkdir -p build
+
+$(BUILD)codata.7: codata.7.man
 	cat $< examples.man seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" $< > tmp
 	cat tmp \
-		   ../../data/build/codata_constants_2022.man \
-		   ../../data/build/codata_constants_2018.man \
-		   ../../data/build/codata_constants_2014.man \
-           ../../data/build/codata_constants_2010.man \
+		   ../data/build/codata_constants_2022.man \
+		   ../data/build/codata_constants_2018.man \
+		   ../data/build/codata_constants_2014.man \
+           ../data/build/codata_constants_2010.man \
 		   > $@
 	rm -fv tmp
 
-codata.1: codata.1.man
+$(BUILD)codata.1: codata.1.man
 	cat $< seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
-codata_version.3: codata_version.3.man
+$(BUILD)codata_version.3: codata_version.3.man
 	cat $< seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
-codata_constant_type.3: codata_constant_type.3.man
+$(BUILD)codata_constant_type.3: codata_constant_type.3.man
 	cat $< seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
@@ -44,16 +50,17 @@ codata_constant_type.3: codata_constant_type.3.man
 %.pdf: %
 	man -l -Tpdf $< > $@
 
-%.html: %
+$(BUILD)%.html: $(BUILD)%
 	man -l -Thtml $< > $@
 
-%.gz: %
+$(BUILD)%.gz: $(BUILD)%
 	gzip -fk $^ > $@
+	cp -fv $@ ./
 
-%.txt: %
+$(BUILD)%.txt: $(BUILD)%
 	man -l $< > $@
 
 .PHONY: clean
 clean:
-	rm -fv $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML)
+	rm -rfv $(BUILD)* 
 

@@ -1,9 +1,10 @@
-all: man
+all: 
+	make -C ../man
+	mkdir -p man/
+	cp -fv ../man/build/*.pdf man/
+	cp -fv ../man/build/*.html man/
 
-.PHONY: man
-man: 
-	make -C man
 
 .PHONY: clean
 clean: 
-	make -C man clean
+	rm -rfv man/*
