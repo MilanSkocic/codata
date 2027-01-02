@@ -1,5 +1,6 @@
 include ../make.in
 
+SRC=src/
 BUILD=build/
 
 MANSRC=codata.1.man \
@@ -12,7 +13,7 @@ MANTXT=$(patsubst %, %.txt, $(MAN))
 MANGZ=$(patsubst %, %.gz, $(MAN))
 MANHTML=$(patsubst %, %.html, $(MAN))
 
-all: dirs $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML) 
+all: dirs $(MAN) $(MANGZ) $(MANPDF) $(MANTXT) $(MANHTML) copygz
 
 $(BOOKMAN): $(MANBUILD)
 	bookman -p -a "$(FPM_AUTHOR)" -t $(FPM_NAME) -v "User Commands & Libary Calls" -r $(FPM_VERSION) $(MAN) > $(BOOKMAN)
@@ -21,8 +22,8 @@ $(BOOKMAN): $(MANBUILD)
 dirs:
 	mkdir -p build
 
-$(BUILD)codata.7: codata.7.man
-	cat $< examples.man seealso.man > tmp
+$(BUILD)codata.7: $(SRC)codata.7.man
+	cat $< $(SRC)examples.man $(SRC)seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" $< > tmp
 	cat tmp \
 		   ../data/build/codata_constants_2022.man \
@@ -32,18 +33,18 @@ $(BUILD)codata.7: codata.7.man
 		   > $@
 	rm -fv tmp
 
-$(BUILD)codata.1: codata.1.man
-	cat $< seealso.man > tmp
+$(BUILD)codata.1: $(SRC)codata.1.man
+	cat $< $(SRC)seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
-$(BUILD)codata_version.3: codata_version.3.man
-	cat $< seealso.man > tmp
+$(BUILD)codata_version.3: $(SRC)codata_version.3.man
+	cat $< $(SRC)seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
-$(BUILD)codata_constant_type.3: codata_constant_type.3.man
-	cat $< seealso.man > tmp
+$(BUILD)codata_constant_type.3: $(SRC)codata_constant_type.3.man
+	cat $< $(SRC)seealso.man > tmp
 	sed -E "s/@VERSION@/$(FPM_VERSION)/g;s/@DATE@/$(shell date +'%d %B %Y')/g" tmp > $@
 	rm -rfv tmp
 
@@ -60,7 +61,17 @@ $(BUILD)%.gz: $(BUILD)%
 $(BUILD)%.txt: $(BUILD)%
 	man -l $< > $@
 
+.PHONY: copygz
+copygz:
+	cp -fv $(BUILD)*.1.gz man1/
+	cp -fv $(BUILD)*.3.gz man3/
+	cp -fv $(BUILD)*.7.gz man7/
+
 .PHONY: clean
 clean:
 	rm -rfv $(BUILD)* 
+	rm -rfv man1/* 
+	rm -rfv man3/* 
+	rm -rfv man7/* 
+
 
